@@ -5,6 +5,7 @@ body {
 }
 
 /* меню */
+
 .tabs {
     display: block;
     margin: 0;
@@ -22,6 +23,7 @@ body {
 }
 
 /* шапка */
+
 .header {
     display: block;
     overflow: hidden;
@@ -63,66 +65,19 @@ body {
 }
 
 /* обёртка */
+
 .wrap {
     width: 90%;
     margin: 10px auto 100px;
 }
 
-/* галерея */
-.gallery {
-    margin: 10px 0;
-    height: 245px;
-}
-.gallery img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.big {
-    display: block;
-    float: left;
-    width: 66%;
-    height: 100%
-}
-.side {
-    display: block;
-    float: right;
-    width: 33%;
-    height: 100%;
-}
-.b1, .b2 {
-    overflow: hidden;
-    height: 49%;
-}
-.b1 {
-    margin: 0 0 2% 0;
-}
 
 
 
 /* кружки */
-.circles {
-    margin: 10px auto 10px ;
-    overflow: hidden;
-}
-.circle {
-    display: block;
-    float: left;
-    width: 16.66%;
-    text-align: center;
-}
-.circle img {
-    display: block;
 
-    width: 100px;
-    height: 100px;
-    object-fit: cover;
 
-    background: white;
-    border-radius: 20%;
-    margin: 10px auto 0;
-}
+
 .circle b, .circle span{
     display: block;
 }
@@ -261,4 +216,92 @@ body {
 .spacer {
     clear: both;
     height: 100px
+}
+
+
+/*  ух ох новый код для грида флекса    */
+
+/* галерея */
+
+.gallery {
+    display: grid;
+    grid-template-rows: repeat(3, 160px);
+    grid-template-columns: repeat(3, 33.33%);
+    grid-template-areas:
+                 "left top top"
+                 "left mid mid"
+                 "left bottom right";
+    margin: 10px auto;
+    /*overflow: hidden;*/
+}
+
+.left-pic {
+    grid-area: left;
+    background: #FF0000;
+}
+.top-pic {
+    grid-area: top;
+    background: #F0FFFF;
+}
+.mid-pic {
+    grid-area: mid;
+    background: #AFA0FF;
+}
+.bottom-pic {
+    grid-area: bottom;
+    background: #F0F00F;
+}
+.right-pic {
+    grid-area: right;
+    background: #F000FF;
+}
+
+.gallery img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+}
+
+
+.circles {
+    display: grid;
+    grid-template-rows: repeat(4);
+    grid-template-columns: repeat(2, 48%);
+
+    align-items: even;
+
+    background: #0FFF0F;
+    gap: 10px;
+}
+
+.circle, .circle-text {
+    border: solid thin green;
+}
+
+.circle img {
+    display: block;
+
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+
+    background: white;
+    border-radius: 30%;
+    margin: 0 auto;
+}
+
+.circle {
+
+}
+
+.circle-text {
+    padding: 0 6px;
+}
+
+.circle-text h4{
+    margin: 2px 0;
+}
+
+.circle-text a{
+    display: block;
 }
