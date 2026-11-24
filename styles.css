@@ -91,132 +91,6 @@ body {
     margin: 1px;
 }
 
-/* карточки */
-.card {
-    background: #f8bbd0;
-    border-radius: 25px;
-    padding: 10px;
-    margin: 10px 0;
-}
-.pic {
-    background: #fff;
-    border-radius: 15px;
-    height: 150px;
-}
-.pic img {
-    width: 100%;
-    height: 100%;
-    border-radius: 15px;
-    object-fit: cover;
-}
-.card h3 {
-    margin: 0px;
-    font-size: 16px;
-}
-.article{
-    text-align: left;
-    height: 130px;
-    overflow: hidden;
-}
-
-.c1 {
-    display: block;
-    float: left;
-    width: 70%;
-    height: 150px;
-    margin: 10px 5% 0;
-}
-.c1 .pic {
-    display: block;
-    float: left;
-    width: 30%;
-}
-.c1 h3 {
-    display: block;
-    float: left;
-    width: 15%;
-    margin: 4px 2% 0;
-}
-.c1 .text {
-    display: block;
-    float: right;
-    width: 51%;
-}
-
-.c2 {
-    display: block;
-    float: right;
-    width: 70%;
-    height: 150px;
-    margin: 10px 5% 0;
-}
-.c2 .pic {
-    display: block;
-    float: right;
-    width: 30%;
-}
-.c2 h3 {
-    display: block;
-    float: left;
-    width: 15%;
-    margin: 4px 0 0;
-}
-.c2 .text {
-    display: block;
-    float: left;
-    width: 51%;
-    margin: 0 2%;
-    text-align: right;
-}
-
-.c3 {
-    display: block;
-    float: left;
-    width: 40%;
-    margin: 10px 0 0 5%;
-    height: 300px;
-}
-.c3 h3 {
-    text-align: center;
-    margin: 4px 0 0;
-}
-.c3 .text {
-    margin: 8px 5px;
-}
-.c3 .article {
-    height: 90px;
-}
-.c3 .more {
-    text-align: right;
-    margin: 8px 5px;
-}
-
-.c4 {
-    display: block;
-    float: right;
-    width: 40%;
-    margin: 10px 5% 0 0;
-    height: 300px;
-}
-.c4 h3 {
-    text-align: center;
-    margin: 4px 0 0;
-}
-.c4 .text {
-    margin: 8px 5px;
-}
-.c4 .article {
-    height: 90px;
-}
-.c4 .more {
-    text-align: left;
-    margin: 8px 5px;
-}
-
-.spacer {
-    clear: both;
-    height: 100px
-}
 
 
 /*  ух ох новый код для грида флекса    */
@@ -226,13 +100,12 @@ body {
 .gallery {
     display: grid;
     grid-template-rows: repeat(3, 160px);
-    grid-template-columns: repeat(3, 33.33%);
+    grid-template-columns: repeat(3, 1fr);
     grid-template-areas:
                  "left top top"
                  "left mid mid"
-                 "left bottom right";
+                 "left btm right";
     margin: 10px auto;
-    /*overflow: hidden;*/
 }
 
 .left-pic {
@@ -248,7 +121,7 @@ body {
     background: #AFA0FF;
 }
 .bottom-pic {
-    grid-area: bottom;
+    grid-area: btm;
     background: #F0F00F;
 }
 .right-pic {
@@ -263,10 +136,61 @@ body {
 }
 
 
+.mainflex {
+    display: flex;
+    direction: row;
+}
+
+.articles {
+    display: grid;
+    grid-template-rows: 1fr 5fr 1fr 5fr;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+                 "head1 head1 head1 head1"
+                 "text1 text2 pict1 pict1"
+                 "head2 head2 head2 head2"
+                 "pict2 text3 text3 text3";
+    margin: 10px auto;
+}
+
+.header-1 {
+    grid-area: head1;
+    background: #FF0000;
+}
+
+.article-1 {
+    grid-area: text1;
+    background: #009900;
+}
+.article-2 {
+    grid-area: text2;
+    background: #0069F0;
+}
+.pic-1 {
+    grid-area: pict1;
+    background: #F0F900;
+}
+
+
+.header-2 {
+    grid-area: head2;
+    background: #FF00F0;
+}
+.pic-2 {
+    grid-area: pict2;
+    background: #F0F900;
+}
+.article-3 {
+    grid-area: text3;
+    background: #0069F0;
+}
+
+
+
 .circles {
     display: grid;
     grid-template-rows: repeat(4);
-    grid-template-columns: repeat(2, 48%);
+    grid-template-columns: repeat(2, 1fr);
 
     align-items: even;
 
@@ -304,4 +228,32 @@ body {
 
 .circle-text a{
     display: block;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.spacer {
+    clear: both;
+    height: 100px
 }
