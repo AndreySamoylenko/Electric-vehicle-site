@@ -8,6 +8,11 @@ body {
     outline: 5px dashed cyan;
 }
 
+a {
+    text-decoration: underline;
+    color: blue;
+}
+
 /* ------------------------MENU----------------------------- */
 
 .tabs {
@@ -29,12 +34,12 @@ body {
     }
 }
 
-.tabs li {
-    display: inline-block;
+.tabs a {
     padding: 10px 16px;
-    height: 18px;
+    color: black;
+    text-decoration: none;
 }
-.tabs li.active {
+.tabs a.active {
     background: #4AAAFA;
     color: white;
 }
@@ -106,23 +111,18 @@ body {
 
 .left-pic {
     grid-area: left;
-    background: #FF0000;
 }
 .top-pic {
     grid-area: top;
-    background: #F0FFFF;
 }
 .mid-pic {
     grid-area: mid;
-    background: #AFA0FF;
 }
 .bottom-pic {
     grid-area: btm;
-    background: #F0F00F;
 }
 .right-pic {
     grid-area: right;
-    background: #F000FF;
 }
 
 img {
@@ -131,10 +131,7 @@ img {
     height: 100%;
 }
 
-a {
-    text-decoration: underline;
-    color: blue;
-}
+
 
 
 .mainflex {
@@ -147,7 +144,6 @@ a {
     .mainflex {
         display: flex;
         flex-direction: column;
-        align-items: baseline;
     }
 }
 
@@ -243,13 +239,16 @@ a {
     align-content: start;
     align-items: start;
 
+    border-left: 2px solid black;
+
+
     gap: 10px;
     padding: 10px;
 }
 
-@media(min-width:1000px){
+@media(max-width:1000px){
     .circles {
-        border-left: 2px solid black;
+        border: none;
     }
 }
 
