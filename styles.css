@@ -137,28 +137,35 @@ a {
 }
 
 .articles {
-    display: grid;
-    grid-template-rows: 1fr 6fr auto;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-areas:
-        "head1 head1 head1 head1"
-        "text1 text2 pict1 pict1"
-        "frame frame frame frame";
-    gap: 5px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.not-framed {
+    grid-area: frame;
+    border: 1px solid black;
     padding: 10px;
+
+    display: grid;
+    grid-template-rows: 1fr 6fr;
+    grid-template-columns: 1fr 1fr 2fr;
+    grid-template-areas:
+        "head head head"
+        "txt1 txt2 pict";
+    gap: 5px 20px;
 }
 
 .header-1 {
-    grid-area: head1;
+    grid-area: head;
 }
 .article-1 {
-    grid-area: text1;
+    grid-area: txt1;
 }
 .article-2 {
-    grid-area: text2;
+    grid-area: txt2;
 }
 .pic-1 {
-    grid-area: pict1;
+    grid-area: pict;
 }
 
 .framed {
