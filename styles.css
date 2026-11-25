@@ -4,6 +4,10 @@ body {
     font: 16px Arial;
 }
 
+:focus-visible {
+    outline: 3px solid cyan;
+}
+
 /* меню */
 
 .tabs {
@@ -126,7 +130,7 @@ a {
 
 .articles {
     display: grid;
-    grid-template-rows: 1fr 5fr 1fr 5fr;
+    grid-template-rows: 1fr 6fr 1fr 6fr;
     grid-template-columns: repeat(4, 1fr);
     grid-template-areas:
                  "head1 head1 head1 head1"
@@ -140,47 +144,46 @@ a {
 
 .header-1 {
     grid-area: head1;
-    background: #FF0000;
 }
 
 .article-1 {
     grid-area: text1;
-    background: #009900;
 }
 .article-2 {
     grid-area: text2;
-    background: #0069F0;
 }
 .pic-1 {
     grid-area: pict1;
-    background: #F0F900;
 }
 
 
 .header-2 {
     grid-area: head2;
-    background: #FF00F0;
 }
 .pic-2 {
     grid-area: pict2;
-    background: #F009F0;
 }
 .article-3 {
     grid-area: text3;
-    background: #0F690F;
 }
 
-.header {
+.articles .header {
     margin: auto;
+
     align-text: center;
+
     font-weight: bold;
-    font-size: 16px;
+    font-size: 20px;
     color: black;
+
+    background: none;
 }
 
 .articles a{
     display: block;
 }
+
+
 
 
 .circles {
