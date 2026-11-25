@@ -112,6 +112,11 @@ img {
     height: 100%;
 }
 
+a {
+    text-decoration: underline;
+    color: blue;
+}
+
 
 .mainflex {
     display: flex;
@@ -173,9 +178,14 @@ img {
     color: black;
 }
 
+.articles a{
+    display: block;
+}
+
 
 .circles {
-    flex-basis: 30%;
+    flex-basis: 40%;
+    shrink: 0.5;
 
     display: grid;
     grid-template-rows: repeat(4);
