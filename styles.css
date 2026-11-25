@@ -11,10 +11,22 @@ body {
 /* меню */
 
 .tabs {
-    display: block;
+    display: grid;
+    grid-template-rows: repeat(1, auto);
+    grid-template-columns: repeat(4, auto);
     margin: 0;
     padding: 0;
     list-style: none;
+
+    justify-content: start;
+    justify-items: start;
+}
+@media(max-width:600px){
+    .tabs {
+        display: grid;
+        grid-template-rows: repeat(2, auto);
+        grid-template-columns: repeat(2, auto);
+    }
 }
 .tabs li {
     display: inline-block;
@@ -143,7 +155,6 @@ a {
 
 .not-framed {
     grid-area: frame;
-    border: 1px solid black;
     padding: 10px;
 
     display: grid;
