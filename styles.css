@@ -148,6 +148,8 @@ img {
 }
 
 .articles {
+    flex: 3;
+
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -164,6 +166,16 @@ img {
         "head head head"
         "txt1 txt2 pict";
     gap: 10px 20px;
+}
+@media(max-width:1000px){
+    .not-framed {
+        grid-area: frame;
+        padding: 10px;
+
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
 }
 
 .header-1 {
@@ -191,6 +203,17 @@ img {
         "head head"
         "pict text";
     gap: 10px 20px;
+}
+
+@media(max-width:1000px){
+    .framed {
+        grid-area: frame;
+        padding: 10px;
+
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
 }
 
 .header-2 {
@@ -232,24 +255,49 @@ img {
 /* -------------------CIRCLES---------------------*/
 
 .circles {
-    display: grid;
-    grid-template-rows: repeat(4, auto);
-    grid-template-columns: repeat(2, 1fr);
-
-    align-content: start;
-    align-items: start;
+    flex: 1;
 
     border-left: 2px solid black;
-
 
     gap: 10px;
     padding: 10px;
 }
-
 @media(max-width:1000px){
     .circles {
         border: none;
     }
+}
+
+.card {
+    margin: 10px auto;
+    display: flex;
+    flex-direction: row;
+}
+.card.reverse {
+    margin: 10px auto;
+    display: flex;
+    flex-direction: row-reverse;
+}
+@media(max-width:1000px){
+    .card {
+        display: flex;
+        flex-direction: column;
+    }
+    .card.reverse {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+
+.card.reverse > .circle-text > h4, .card.reverse > .circle-text > a {
+    display: block;
+    float: right;
+}
+
+
+.circle {
+    flex: 1;
 }
 
 .circle img {
@@ -263,6 +311,8 @@ img {
 }
 
 .circle-text {
+    flex: 1;
+
     padding: 0 6px;
     text-align: justify;
 }
@@ -281,10 +331,6 @@ img {
     display: block;
 }
 
-.circles > :nth-child(4n + 1) > * {
-    display: block;
-    float: right;
-}
 
 
 
