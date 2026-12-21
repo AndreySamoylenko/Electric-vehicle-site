@@ -1,0 +1,34 @@
+extends ../layout.pug
+
+block content
+  table.table
+    thead
+      tr
+        th.table__head Название модели
+        th.table__head Тип местности
+        th.table__head Тип транспорта
+        th.table__head Производитель
+        th.table__head Год выпуска
+        th.table__head Количество мест
+        th.table__head Максимальная скорость (Км/ч)
+        th.table__head Заявленная мощность (Вт)
+        th.table__head Ёмкость батареи (Вт*ч)
+        th.table__head Запас хода (Км)
+        th.table__head Время зарядки (ч)
+        th.table__head Масса (кг)
+        th.table__head Цена (Руб)
+    tbody
+      each v in vehicles
+        tr.table__row
+          td.table__cell= v['Название модели']
+          td.table__cell= v['Тип местности']
+          td.table__cell= v['Тип транспорта']
+          td.table__cell= v['Год выпуска']
+          td.table__cell= v['Количество мест']
+          td.table__cell= v['Максимальная скорость (Км/ч)']
+          td.table__cell= v['Заявленная мощность (Вт)']
+          td.table__cell= v['Ёмкость батареи (Вт*ч)']
+          td.table__cell= v['Запас хода (Км)']
+          td.table__cell= v['Время зарядки (ч)']
+          td.table__cell= v['Масса (кг)']
+          td.table__cell= v['Цена (Руб)']

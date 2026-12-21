@@ -8,7 +8,7 @@
     <li>Год выпуска - 2024 </li>
 </ul>
 
-# WayDoo Flyer EVO Pro Plus ![WayDoo](WAYDOO%20FLYER%20EVO%20Pro%20Plus.png)
+# WayDoo Flyer EVO Pro Plus ![WayDoo](WAYDOO FLYER EVO Pro Plus.png)
 
 <ul>
     <li>Тип местности - Водный </li>
@@ -18,7 +18,7 @@
     <li>Год выпуска - 2024 </li>
 </ul>
 
-# Lasai 22GL ![Lasai22GL](Lasai%2022GL.jpg)
+# Lasai 22GL ![Lasai22GL](Lasai 22GL.jpg)
 
 <ul>
     <li>Тип местности - Водный </li>
@@ -28,7 +28,7 @@
     <li>Год выпуска - 2024 </li>
 </ul>
 
-# Arcimoto FUV ![ArcimotoFUV](Arcimoto%20FUV.jpg)
+# Arcimoto FUV ![ArcimotoFUV](Arcimoto FUV.jpg)
 
 <ul>
     <li>Тип местности - Наземный (Городской) </li>
@@ -38,7 +38,7 @@
     <li>Год выпуска - 2019 </li>
 </ul>
 
-# Kugoo Kirin V6 ![KugooKirinV6](Kugoo%20kirin%20v6.jpg)
+# Kugoo Kirin V6 ![KugooKirinV6](Kugoo kirin v6.jpg)
 
 <ul>
     <li>Тип местности - Наземный (Внедоророжье) </li>

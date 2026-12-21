@@ -1,0 +1,78 @@
+extends ../layout.pug
+
+mixin card(item, reverse)
+  article.card(class=reverse ? 'card--reverse' : null)
+    img.card__image(src=`pictures/${item.img}` alt=item.alt)
+    div.card__body
+      h3.card__title= item.title
+      p.card__text= item.text
+      a.card__link(href="#") Подробнее
+
+block content
+  -
+    const gallery = [
+      { img: 'Arcimoto%20FUV.jpg', alt: 'Электротрицикл Arcimoto FUV', mod: 'main', href: 'vehicle.html' },
+      { img: 'Lasai%2022GL.jpg', alt: 'Lasai 22GL', mod: 'wide' },
+      { img: 'Candela_C-8.png', alt: 'Электрокатер Candela C-8', mod: 'wide' },
+      { img: 'NissanLeaf.png', alt: 'Электромобиль Nissan Leaf' },
+      { img: 'Lada%20E-Largus.png', alt: 'Электромобиль Lada E-Largus' }
+    ]
+  -
+    const cards = [
+      { title: 'Kugoo Kirin V6', img: 'Kugoo%20kirin%20v6.jpg', alt: 'Электробайк Kugoo Kirin V6', text: 'Самый проходимый электробайк с запасом хода 60 км.' },
+      { title: 'inMotion P6', img: 'inMOtion%20p6.jpg', alt: 'Моноколесо inMotion P6', text: 'Моноколесо, развивающее скорость 90 км/ч.' },
+      { title: 'Teewing H5', img: 'Teewing%20H5.jpg', alt: 'Электроскейт Teewing H5', text: 'Бюджетный электроскейт с заявленной мощностью 760 ватт.' },
+      { title: 'Waydoo Flyer EVO Pro Plus', img: 'WAYDOO%20FLYER%20EVO%20Pro%20Plus.png', alt: 'Электрофойл Waydoo Flyer EVO Pro Plus', text: 'Отличный электрофойл для начинающих.' }
+    ]
+
+  section.gallery
+    each photo in gallery
+      a.gallery__item(href=photo.href || '#' class=photo.mod ? `gallery__item--${photo.mod}` : null)
+        img.gallery__image(src=`pictures/${photo.img}` alt=photo.alt)
+
+  div.content
+    div.content__articles
+      article.article
+        h2.article__title Vespa Elettrica
+        div.article__row
+          p.article__text.
+            Городской электроскутер для стильных поездок, который сочетает культовый итальянский
+            дизайн с современными экологичными технологиями. Название переводится с итальянского
+            как «электрическая», подчеркивая переход легендарного бренда в эру нулевых выбросов
+            и тихого транспорта.
+          div.article__column
+            p.article__text.
+              Бесшумный электродвигатель и плавный разгон обеспечивают комфортное маневрирование
+              в плотном потоке. Достаточный для ежедневных маршрутов запас хода
+              и система рекуперации энергии делают его идеальным средством для спокойного
+              и элегантного перемещения по мегаполису.
+            a.article__link.article__link--right(href="#") Подробнее
+          img.article__image(src="pictures/VespaElettrica.png" alt="Электроскутер Vespa Elettrica")
+
+      article.article.article--bordered
+        h2.article__title KTM Freeride E-XC
+        div.article__row.article__row--reverse-ratio
+          img.article__image(src="pictures/Freeride_E-XC.png" alt="Электромотоцикл KTM Freeride E-XC")
+          div.article__column
+            p.article__text.
+              Лёгкий электрический эндуро-мотоцикл для бездорожья и трейл-прогулок, который
+              сочетает агрессивный внедорожный характер с бесшумной работой электродвигателя.
+              Сердцем мотоцикла является электродвигатель мощностью около 22 л.с., выдающий внушительный
+              крутящий момент с самых низких оборотов, что позволяет уверенно карабкаться по крутым
+              подъёмам и преодолевать техничные участки без необходимости переключать передачи —
+              коробка здесь одноступенчатая. Литий-ионная батарея съёмного типа обеспечивает запас
+              хода до полутора часов интенсивной езды по бездорожью, а её полная зарядка занимает
+              чуть более часа, что удобно для коротких перерывов между заездами. Вес мотоцикла
+              составляет около 110 кг — значительно легче бензиновых аналогов, — благодаря чему он
+              легко управляется даже на сложных участках, а низкий центр тяжести добавляет
+              устойчивости. Отсутствие выхлопа, вибраций и шума делает его идеальным выбором
+              для тренировок вблизи жилых районов. При этом KTM сохранила фирменную геометрию рамы,
+              длинноходные подвески WP и внедорожный клиренс, позволяющие райдеру чувствовать себя
+              уверенно на камнях, корнях и крутых спусках. Это выбор для тех, кто хочет тренировать
+              технику внедорожной езды, наслаждаться тишиной леса и при этом не идти на компромисс
+              в динамике и характере настоящего эндуро.
+            a.article__link(href="#") Подробнее
+
+    aside.content__aside
+      each item, i in cards
+        +card(item, i % 2 === 1)

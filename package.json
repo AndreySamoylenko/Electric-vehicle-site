@@ -1,0 +1,25 @@
+{
+  "name": "lab",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "sass src/scss/main.scss dist/css/style.css && pug src/pug/pages -o dist"
+  },
+  "devDependencies": {
+    "pug-cli": "^1.0.0-alpha6",
+    "sass": "^1.109.0"
+  },
+  "description": "",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AndreySamoylenko/Electric-vehicle-site.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/AndreySamoylenko/Electric-vehicle-site/issues"
+  },
+  "homepage": "https://github.com/AndreySamoylenko/Electric-vehicle-site#readme"
+}

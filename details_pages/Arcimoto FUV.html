@@ -6,12 +6,12 @@
 </head>
 <body>
 <hr>
-<a href="../index.html">Электрический транспорт</a><br>
+<a href="../dist/index.html">Электрический транспорт</a><br>
 <a href="Arcimoto%20FUV.html">Arcimoto FUV</a><br>
-<a href="../data.html">Список моделей</a><br>
+<a href="../my_corner/data.html">Список моделей</a><br>
 <hr>
 <h2>Arcimoto FUV</h2>
-<img src="../pictures/Arcimoto%20FUV.jpg" alt="Arcimoto FUV" height="300"><br>
+<img src="../dist/pictures/Arcimoto%20FUV.jpg" alt="Arcimoto FUV" height="300"><br>
 <p align="left">
     Трёхколёсный электромобиль для города, у которого два сиденья расположены друг за другом. Название расшифровывается
     как Fast Utility Vehicle. Компактный кузов и малая ширина позволяют легко парковаться и маневрировать в плотном
@@ -40,3 +40,7 @@
 <hr>
 </body>
 </html>
+
+npm install
+npm run build
+npx pug src/pug/pages -o dist --pretty
