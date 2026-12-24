@@ -1,0 +1,20 @@
+extends template
+
+block append variables
+    - const data = require('../components/data.json')
+    - const vehicle = data.vehicles[6]
+
+block header
+    +createHeader('Меню 1')
+
+block content
+    article.article
+        h2.article__title= vehicle['Название модели']
+        div.article__row.article__row--reverse-ratio
+            img.article__image(src=require("../images/Arcimoto FUV.jpg") alt=vehicle['Название модели'])
+            div.table-wrapper
+                table.table
+                    each value, key in vehicle
+                        tr.table__row
+                            th.table__head= key
+                            td.table__cell= value

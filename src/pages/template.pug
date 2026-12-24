@@ -1,0 +1,28 @@
+include ../components/mixin.pug
+include ../components/data.pug
+include ../components/footer.pug
+//- словарь меню: пункт и название файла
+-
+    const dictVehicleMenu = {
+        'Главная': 'index.html',
+        'Меню 1': 'vehicle.html',
+        'Меню 2': '#',
+        'Данные': 'data.html'
+    }
+
+
+
+doctype html
+html(lang="ru")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title #{title}
+    body.page
+        block header
+            +createHeader('Главная')
+        main.page__main
+            block content
+        block footer
+            +createFooter('хех')
+

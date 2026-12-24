@@ -1,0 +1,48 @@
+//- использовать методологию верстки БЭМ - без этого пункта ПЗ не будет проверяться преподавателем;
+//- создать общий шаблон для страниц сайта, наследовать остальные страницы из шаблона;
+//- при реализации страницы использовать переменные, подключения, миксины и пр.
+//- использовать строчное, блочное, строчно-блочное представление элементов,
+//- flex-контейнеры, медиа-запросы, CSS-grid (не обязательно все);
+//- использовать адаптивную верстку;
+//- содержимое второй страницы и таблицу для третей страницы сформировать на основе словаря средствами Pug;
+//- реализовать "динамическое" поведение страницы при наведении на меню, рисунки и пр.;
+//- при описании стилей на SCSS использовать: вложенные селекторы,
+//- указание на родительский селектор, глобальные и локальные переменные, вычисления,
+//- миксины, наследование, конструкции программирования.
+
+extends template
+include ../components/card.pug
+
+block append variables
+    - title = 'E-Vehicles'
+
+block content
+    section.gallery
+        each item in listGallery
+            a(class="gallery__item " + item.mod href=item.href)
+                img.gallery__image(src=require("../images/" + item.image) alt=item.alt)
+
+    div.main
+        div.main__cards
+            article.article
+                h2.article__title Vespa Elettrica
+                div.article__row
+                    p.article__text= vespaFirst
+                    div.article__column
+                        p.article__text= vespaSecond
+                        a.article__link.article__link--right(href="#") Подробнее
+                    img.article__image(src=require("../images/VespaElettrica.png") alt="Электроскутер Vespa Elettrica")
+
+            article.article.article--bordered
+                h2.article__title KTM Freeride E-XC
+                div.article__row.article__row--reverse-ratio
+                    img.article__image(src=require("../images/Freeride_E-XC.png") alt="Электромотоцикл KTM Freeride E-XC")
+                    div.article__column
+                        p.article__text= ktmText
+                        a.article__link(href="#") Подробнее
+
+        aside.main__sider
+            +createCard(listCards[1])
+            +createCard(listCards[2])
+            each item in listCards
+                +createCard(item)

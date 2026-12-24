@@ -1,25 +1,30 @@
 {
-  "name": "lab",
+  "name": "template_pug",
   "version": "1.0.0",
+  "description": "Учебный шаблон проекта на Pug и SCSS (Webpack)",
+  "private": true,
   "scripts": {
-    "build": "sass src/scss/main.scss dist/css/style.css && pug src/pug/pages -o dist"
-  },
-  "devDependencies": {
-    "pug-cli": "^1.0.0-alpha6",
-    "sass": "^1.109.0"
-  },
-  "description": "",
-  "main": "index.js",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/AndreySamoylenko/Electric-vehicle-site.git"
+    "build": "webpack --mode production",
+    "serve": "webpack serve --open --mode development",
+    "dev": "webpack --mode development",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/AndreySamoylenko/Electric-vehicle-site/issues"
-  },
-  "homepage": "https://github.com/AndreySamoylenko/Electric-vehicle-site#readme"
+  "devDependencies": {
+    "chokidar": "^4.0.3",
+    "css-loader": "^6.8.1",
+    "filemanager-webpack-plugin": "^8.0.0",
+    "glob": "^11.0.3",
+    "html-webpack-plugin": "^5.5.3",
+    "pug": "^2.0.4",
+    "pug-loader": "^2.4.0",
+    "sass": "^1.108.2",
+    "sass-loader": "^17.1.1",
+    "style-loader": "^3.3.3",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.1"
+  }
 }

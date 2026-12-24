@@ -1,0 +1,52 @@
+extends template
+
+block append variables
+    - title = 'E-Vehicles'
+    - const data = require('../components/data.json')
+
+mixin field(text, type)
+    label.form__field= text
+        input.form__input(type=type)
+
+block header
+    +createHeader('Данные')
+
+block content
+    //- все элементы управления - заглушки без функционала
+    h3 График
+    form.form
+        h4 Значение по оси Ox
+        each text in ['Тип местности', 'Производитель', 'Год выпуска', 'Тип транспорта']
+            label.form__option= text
+                input(type="radio" name="ox")
+        h4 Значение по оси Oy
+        each text in ['Максимальная мощность', 'Минимальная мощность', 'Средняя мощность']
+            label.form__option= text
+                input(type="checkbox")
+        button(type="button") Построить
+
+    h3 Фильтрация
+    form.form
+        +field('Название модели:', 'text')
+        +field('Тип:', 'text')
+        +field('Страна:', 'text')
+        +field('Год от:', 'number')
+        +field('Год до:', 'number')
+        +field('Мощность от:', 'number')
+        +field('Мощность до:', 'number')
+        button(type="button") Найти
+
+    h3 Сортировка
+    form.form
+        each level in ['Первый уровень:', 'Второй уровень:', 'Третий уровень:']
+            div.form__row
+                label= level
+                select
+                    each text in ['Нет', 'Название', 'Тип', 'Год', 'Мощность', 'Цена']
+                        option= text
+                label.form__option по убыванию
+                    input(type="checkbox")
+        button(type="button") Сортировать
+
+    div
+        +createTable(data)

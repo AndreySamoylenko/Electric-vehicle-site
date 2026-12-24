@@ -1,0 +1,44 @@
+mixin createNav(menu, active)
+    each value, key in menu
+        li.menu__item
+            if key == active
+                a.menu__link.menu__link--active(href=value)= key
+            else if value == '#'
+                a.menu__link.menu__link--disabled(href=value)= key
+            else
+                a.menu__link(href=value)= key
+
+mixin createHeader(active)
+    header.header
+        nav.header__nav.menu
+            ul.menu__list
+                +createNav(dictVehicleMenu, active)
+        h1.header__title Electric vehicles for all!
+
+        form.header__search.search
+            input.search__input(type="text" placeholder="Найти")
+            button.search__button(type="button") Найти
+
+mixin select(name, label, options)
+    label.controls__field #{label}
+        select.controls__input(id=name)
+            each text, value in options
+                option(value=value)= text
+
+mixin input(name, label, type)
+    label.controls__field #{label}
+        input.controls__input(id=name type=type)
+
+mixin createTable(data)
+    table.table
+        tr.table__row
+            td.table__head
+            each value, key in data.vehicles[0]
+                th.table__head= key
+        - let i = 1
+        each item in data.vehicles
+            tr.table__row
+                td.table__cell= i
+                - i++
+                each value in item
+                    td.table__cell= value

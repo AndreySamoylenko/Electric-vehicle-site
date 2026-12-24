@@ -1,0 +1,7 @@
+mixin createCard(item)
+    article(class="card " + item.mod)
+        img.card__image(src=require("../images/" + item.image) alt=item.alt)
+        div.card__body
+            h3.card__title= item.header
+            p.card__text= item.text
+            a.card__link(href="#") Подробнее
